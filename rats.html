@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RATS · Категория</title>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body { margin:0; background:#f5f5f5; font-family:'Comic Neue','Comic Sans MS',cursive; color:#222; min-height:100vh; }
+    .app { max-width:1000px; margin:0 auto; padding:20px; }
+    .header { display:flex; justify-content:space-between; align-items:center; background:#fff; border:2px solid #222; padding:12px 20px; margin-bottom:30px; }
+    .logo { font-weight:700; font-size:22px; cursor:pointer; color:#222; letter-spacing:1px; text-decoration:none; }
+    .nav { display:flex; gap:8px; }
+    .nav a { color:#222; text-decoration:none; font-weight:700; padding:6px 14px; border:2px solid #222; background:#fff; font-size:14px; }
+    .nav a:hover, .nav a.active { background:#222; color:#fff; }
+    .back-btn { display:inline-block; background:#fff; color:#222; font-weight:700; padding:7px 14px; border:2px solid #222; margin-bottom:20px; text-decoration:none; font-size:14px; }
+    .back-btn:hover { background:#222; color:#fff; }
+    .section-title { font-size:20px; font-weight:700; margin:20px 0 16px 0; display:inline-block; background:#222; color:#fff; padding:5px 14px; letter-spacing:1px; }
+    .cards-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px; }
+    .card { background:#fff; border:2px solid #222; padding:18px; }
+    .card-header { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+    .card-icon { width:48px; height:48px; border:2px solid #222; background:#f0f0f0; display:flex; align-items:center; justify-content:center; overflow:hidden; flex-shrink:0; }
+    .card-icon img { width:100%; height:100%; object-fit:cover; }
+    .card-icon-text { color:#222; font-weight:700; font-size:13px; }
+    .card-title { font-size:20px; font-weight:700; margin:0; color:#222; }
+    .card-desc { font-size:14px; color:#666; margin:0 0 14px 0; }
+    .card-btn { display:block; width:100%; text-align:center; background:#222; color:#fff; text-decoration:none; font-weight:700; padding:9px; font-size:14px; box-sizing:border-box; letter-spacing:0.5px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <a class="logo" href="/">RATS</a>
+      <nav class="nav">
+        <a href="/">Главная</a>
+        <a href="/rats.html" class="active">RATS</a>
+      </nav>
+    </header>
+
+    <a class="back-btn" href="/">НАЗАД</a>
+    <h2 class="section-title">RATS</h2>
+    <p style="font-size:15px;color:#666;margin-bottom:20px;">Выберите продукт:</p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon"><img src="https://media.tenor.com/0aDU5Gaba4UAAAAj/x-worm.gif" alt="xworm"></div>
+          <h3 class="card-title">XWorm</h3>
+        </div>
+        <p class="card-desc">Файлы пока не загружены.</p>
+        <a class="card-btn" href="/xworm">ПОДРОБНЕЕ</a>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon"><span class="card-icon-text">LIB</span></div>
+          <h3 class="card-title">Liberium</h3>
+        </div>
+        <p class="card-desc">Файлы пока не загружены.</p>
+        <a class="card-btn" href="/liberium">ПОДРОБНЕЕ</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
