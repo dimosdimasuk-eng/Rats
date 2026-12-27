@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>XWorm 7.2</title>
   <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
   <style>
     body { margin:0; background:#f5f5f5; font-family:'Comic Neue','Comic Sans MS',cursive; color:#222; min-height:100vh; }
     .app { max-width:1000px; margin:0 auto; padding:20px; }
@@ -25,9 +26,15 @@
     .product-info { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:20px 0; }
     .info-block { background:#f5f5f5; border:2px solid #ddd; padding:12px; }
     .info-block .label { font-size:11px; color:#777; text-transform:uppercase; font-weight:700; letter-spacing:1px; }
-    .info-block .value { font-size:17px; font-weight:700; margin-top:4px; color:#222; }
-    .download-btn { display:block; width:100%; text-align:center; background:#222; color:#fff; font-weight:700; padding:10px; font-size:15px; box-sizing:border-box; text-decoration:none; letter-spacing:0.5px; }
+    .info-block .value { font-size:17px; font-weight:700; margin-top:4px; color:#222; word-break:break-all; }
+    .download-area { margin:24px 0 12px 0; display:flex; flex-direction:column; align-items:center; gap:12px; }
+    .download-btn { display:inline-block; background:#222; color:#fff; font-weight:700; padding:8px 28px; font-size:14px; text-decoration:none; letter-spacing:0.5px; border:2px solid #222; cursor:pointer; }
     .download-btn:hover { background:#444; }
+    .download-btn.disabled { background:#ccc; color:#777; pointer-events:none; border-color:#ccc; }
+    .mirror-text { font-size:14px; color:#666; margin-top:8px; text-align:center; }
+    .mirror-text a { color:#222; font-weight:700; text-decoration:underline; }
+    .mirror-text a:hover { color:#000; }
+    .mirror-text a.disabled { color:#aaa; pointer-events:none; text-decoration:none; }
     @media (max-width:600px) { .product-title { font-size:24px; } .product-info { grid-template-columns:1fr; } }
   </style>
 </head>
@@ -52,7 +59,7 @@
       </div>
 
       <div class="product-desc">
-        Версия 7.2. Нажмите скачать, чтобы перейти на Mega.
+        Версия 7.2. Пройдите капчу и нажмите скачать.
       </div>
 
       <div class="product-info">
@@ -61,13 +68,34 @@
           <div class="value">7.2</div>
         </div>
         <div class="info-block">
-          <div class="label">Категория</div>
-          <div class="value">RATS</div>
+          <div class="label">Пароль</div>
+          <div class="value">free-rats.vercel.app</div>
         </div>
       </div>
 
-      <a class="download-btn" href="https://mega.nz/file/rgJmmK7Z#ZizpeRbtoFZu0IXW75wJaK6Eub53tKNS45iZ497VQXg" target="_blank" rel="noopener">СКАЧАТЬ</a>
+      <div class="download-area">
+        <div class="g-recaptcha" data-sitekey="6LcsYFIuAAAAAInCegQGGbq5WdADRp983rYFqj0J" data-callback="onCaptchaSuccess" data-expired-callback="onCaptchaExpired"></div>
+
+        <a id="downloadBtn" class="download-btn disabled" href="https://mega.nz/file/rgJmmK7Z#ZizpeRbtoFZu0IXW75wJaK6Eub53tKNS45iZ497VQXg" target="_blank" rel="noopener">СКАЧАТЬ</a>
+
+        <div class="mirror-text">
+          Если не скачалось, <a id="mirrorLink" class="disabled" href="https://www.mediafire.com/file/a60aivu8j8yn549/Xworm_7.2_%2528free-rats.vercel.app%2529.zip/file" target="_blank" rel="noopener">нажми</a>
+        </div>
+      </div>
     </div>
   </div>
+
+  <script>
+    function enableLinks() {
+      document.getElementById('downloadBtn').classList.remove('disabled');
+      document.getElementById('mirrorLink').classList.remove('disabled');
+    }
+    function disableLinks() {
+      document.getElementById('downloadBtn').classList.add('disabled');
+      document.getElementById('mirrorLink').classList.add('disabled');
+    }
+    function onCaptchaSuccess() { enableLinks(); }
+    function onCaptchaExpired() { disableLinks(); }
+  </script>
 </body>
 </html>
