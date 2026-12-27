@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>XWorm 7.2</title>
   <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
-  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <script src="https://www.google.com/recaptcha/api.js?render=6LcsYFIuAAAAAInCegQGGbq5WdADRp983rYFqj0J"></script>
   <style>
     body { margin:0; background:#f5f5f5; font-family:'Comic Neue','Comic Sans MS',cursive; color:#222; min-height:100vh; }
     .app { max-width:1000px; margin:0 auto; padding:20px; }
@@ -35,6 +35,9 @@
     .mirror-text a { color:#222; font-weight:700; text-decoration:underline; }
     .mirror-text a:hover { color:#000; }
     .mirror-text a.disabled { color:#aaa; pointer-events:none; text-decoration:none; }
+    .captcha-check-btn { display:inline-block; background:#fff; color:#222; font-weight:700; padding:8px 20px; font-size:14px; border:2px solid #222; cursor:pointer; font-family:inherit; }
+    .captcha-check-btn:hover { background:#222; color:#fff; }
+    .captcha-check-btn:disabled { background:#ccc; color:#777; border-color:#ccc; cursor:default; }
     @media (max-width:600px) { .product-title { font-size:24px; } .product-info { grid-template-columns:1fr; } }
   </style>
 </head>
@@ -59,7 +62,7 @@
       </div>
 
       <div class="product-desc">
-        Версия 7.2. Пройдите капчу и нажмите скачать.
+        Версия 7.2. Пройдите проверку и нажмите скачать.
       </div>
 
       <div class="product-info">
@@ -74,7 +77,7 @@
       </div>
 
       <div class="download-area">
-        <div class="g-recaptcha" data-sitekey="6LcsYFIuAAAAAInCegQGGbq5WdADRp983rYFqj0J" data-callback="onCaptchaSuccess" data-expired-callback="onCaptchaExpired"></div>
+        <button id="captchaBtn" class="captcha-check-btn" type="button" onclick="checkCaptcha()">ПРОВЕРКА</button>
 
         <a id="downloadBtn" class="download-btn disabled" href="https://mega.nz/file/rgJmmK7Z#ZizpeRbtoFZu0IXW75wJaK6Eub53tKNS45iZ497VQXg" target="_blank" rel="noopener">СКАЧАТЬ</a>
 
@@ -86,16 +89,37 @@
   </div>
 
   <script>
+    const SITE_KEY = '6LcsYFIuAAAAAInCegQGGbq5WdADRp983rYFqj0J';
+
     function enableLinks() {
       document.getElementById('downloadBtn').classList.remove('disabled');
       document.getElementById('mirrorLink').classList.remove('disabled');
     }
+
     function disableLinks() {
       document.getElementById('downloadBtn').classList.add('disabled');
       document.getElementById('mirrorLink').classList.add('disabled');
     }
-    function onCaptchaSuccess() { enableLinks(); }
-    function onCaptchaExpired() { disableLinks(); }
+
+    function checkCaptcha() {
+      const btn = document.getElementById('captchaBtn');
+      btn.disabled = true;
+
+      grecaptcha.ready(function () {
+        grecaptcha.execute(SITE_KEY, { action: 'download' }).then(function (token) {
+          if (token) {
+            enableLinks();
+            btn.textContent = 'ПРОВЕРЕНО';
+          } else {
+            btn.disabled = false;
+            disableLinks();
+          }
+        }).catch(function () {
+          btn.disabled = false;
+          disableLinks();
+        });
+      });
+    }
   </script>
 </body>
 </html>
