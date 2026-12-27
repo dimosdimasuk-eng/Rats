@@ -9,7 +9,7 @@
     body { margin:0; background:#f5f5f5; font-family:'Comic Neue','Comic Sans MS',cursive; color:#222; min-height:100vh; }
     .app { max-width:1000px; margin:0 auto; padding:20px; }
     .header { display:flex; justify-content:space-between; align-items:center; background:#fff; border:2px solid #222; padding:12px 20px; margin-bottom:30px; }
-    .logo { font-weight:700; font-size:22px; cursor:pointer; color:#222; letter-spacing:1px; text-decoration:none; }
+    .logo { font-weight:700; font-size:22px; color:#222; letter-spacing:1px; text-decoration:none; }
     .nav { display:flex; gap:8px; }
     .nav a { color:#222; text-decoration:none; font-weight:700; padding:6px 14px; border:2px solid #222; background:#fff; font-size:14px; }
     .nav a:hover, .nav a.active { background:#222; color:#fff; }
@@ -22,20 +22,19 @@
     .product-title { font-size:34px; font-weight:700; margin:0 0 6px 0; color:#222; }
     .product-tag { display:inline-block; background:#222; color:#fff; padding:3px 10px; font-size:12px; font-weight:700; letter-spacing:1px; }
     .product-desc { font-size:15px; color:#444; margin:20px 0; padding:14px; background:#f5f5f5; border-left:4px solid #222; }
-    .product-info { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:20px 0; }
-    .info-block { background:#f5f5f5; border:2px solid #ddd; padding:12px; }
-    .info-block .label { font-size:11px; color:#777; text-transform:uppercase; font-weight:700; letter-spacing:1px; }
-    .info-block .value { font-size:17px; font-weight:700; margin-top:4px; color:#222; }
-    .download-btn { display:block; width:100%; text-align:center; background:#ccc; color:#777; font-weight:700; padding:9px; font-size:14px; box-sizing:border-box; text-decoration:none; pointer-events:none; }
-    @media (max-width:600px) { .product-title { font-size:24px; } .product-info { grid-template-columns:1fr; } }
+    .section-title { font-size:20px; font-weight:700; margin:24px 0 14px 0; display:inline-block; background:#222; color:#fff; padding:5px 14px; letter-spacing:1px; }
+    .versions-list { display:flex; flex-direction:column; gap:10px; margin-bottom:20px; }
+    .version-item { display:block; background:#f5f5f5; border:2px solid #222; padding:12px 16px; text-decoration:none; color:#222; font-weight:700; font-size:15px; }
+    .version-item:hover { background:#222; color:#fff; }
+    @media (max-width:600px) { .product-title { font-size:24px; } }
   </style>
 </head>
 <body>
   <div class="app">
     <header class="header">
-      <a class="logo" href="/">RATS</a>
+      <a class="logo" href="/main">RATS</a>
       <nav class="nav">
-        <a href="/">Главная</a>
+        <a href="/main">Главная</a>
         <a href="/rats.html" class="active">RATS</a>
       </nav>
     </header>
@@ -51,21 +50,14 @@
       </div>
 
       <div class="product-desc">
-        Инструмент удалённого доступа. Файлы будут добавлены позже.
+        Инструмент удалённого доступа. Выберите версию ниже.
       </div>
 
-      <div class="product-info">
-        <div class="info-block">
-          <div class="label">Категория</div>
-          <div class="value">RATS</div>
-        </div>
-        <div class="info-block">
-          <div class="label">Статус</div>
-          <div class="value">Файлы не загружены</div>
-        </div>
-      </div>
+      <h2 class="section-title">ВЕРСИИ:</h2>
 
-      <a class="download-btn">СКАЧАТЬ (СКОРО)</a>
+      <div class="versions-list">
+        <a class="version-item" href="/xworm-7.2">XWorm 7.2</a>
+      </div>
     </div>
   </div>
 </body>
